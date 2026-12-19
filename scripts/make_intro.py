@@ -61,9 +61,13 @@ for i, p in enumerate(photos):
     segs.append((kenburns(p, f"{TMP}/p{i}.mp4", 3.2, i % 2 == 0, 0.5, 0.4 + 0.2 * (i % 2)), 3.2))
 
 # 3) Cierre
-outro = text_png("outro", [("KYOGŌ BJJ MALLORCA", 54, WHITE), ("Gimnasio Es Dojo · Plaza Segovia, Palma", 28, GREY),
+outro = text_png("outro", [("", 150, WHITE), ("KYOGŌ BJJ MALLORCA", 54, WHITE), ("Gimnasio Es Dojo · Plaza Segovia, Palma", 28, GREY),
                            ("Lun y Mié GI  ·  Vie NO-GI", 30, WHITE), ("9:30 y 19:30  (Vie tarde 18:30)", 26, GREY), ("50 €/mes fijo  ·  PRUEBA GRATIS, gis de todas las tallas", 30, RED)],
                  bg=(11, 11, 13, 255), align="center")
+logo = os.path.join(ROOT, "public/img/kyogo-logo.png")
+if os.path.exists(logo):
+    base = Image.open(outro); lg = Image.open(logo).convert("RGBA").resize((170, 170), Image.LANCZOS)
+    base.alpha_composite(lg, ((W - 170) // 2, 70)); base.save(outro)
 run(["ffmpeg", "-y", "-loop", "1", "-t", "4", "-i", outro, "-vf", "fade=t=in:st=0:d=0.6,format=yuv420p", "-r", str(FPS), "-c:v", "libx264", "-crf", "20", f"{TMP}/out.mp4"])
 segs.append((f"{TMP}/out.mp4", 4.0))
 

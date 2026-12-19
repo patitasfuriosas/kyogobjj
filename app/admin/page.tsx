@@ -31,7 +31,7 @@ export default function Admin() {
   return (
     <div className="adm">
       <header>
-        <h1><img src="/img/kyogo-mark.svg" alt="" />Panel Kyogo</h1>
+        <h1><img src="/img/kyogo-logo.png" alt="" />Panel Kyogo</h1>
         <div className="row"><a className="btn ghost sm" href="/">Ver web</a>
           <button className="btn ghost sm" onClick={async () => { await api("/api/logout", "POST"); setAuth(false); }}>Salir</button></div>
       </header>
@@ -51,7 +51,7 @@ function Login({ onOk }: { onOk: () => void }) {
   const [p, setP] = useState(""); const [e, setE] = useState("");
   return (
     <form className="login" onSubmit={async (ev) => { ev.preventDefault(); try { const r = await api("/api/login", "POST", { password: p }); r.error ? setE(r.error) : onOk(); } catch { setE("Contraseña incorrecta"); } }}>
-      <img src="/img/kyogo-mark.svg" alt="" style={{ width: 90, margin: "0 auto", borderRadius: "50%" }} />
+      <img src="/img/kyogo-logo.png" alt="" style={{ width: 90, margin: "0 auto", borderRadius: "50%" }} />
       <h1 style={{ fontSize: "1.3rem" }}>Acceso gestión</h1>
       <input type="password" placeholder="Contraseña" value={p} onChange={(e) => setP(e.target.value)} autoFocus />
       {e && <div className="err">{e}</div>}

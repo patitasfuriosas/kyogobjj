@@ -18,7 +18,7 @@ export default async function Home() {
   return (
     <>
       <nav className="nav">
-        <a className="brand" href="#inicio"><img src={asset("/img/kyogo-mark.svg")} alt="" />KYOGŌ</a>
+        <a className="brand" href="#inicio"><img src={asset("/img/kyogo-logo.png")} alt="" />KYOGŌ</a>
         <ul><li><a href="#horarios">Horarios</a></li><li><a href="#precios">Precios</a></li><li><a href="#ubicacion">Ubicación</a></li><li><a href={GYM.instagram} target="_blank">Instagram</a></li>{!STATIC && <li><a href="/admin">Acceso</a></li>}</ul>
       </nav>
 
