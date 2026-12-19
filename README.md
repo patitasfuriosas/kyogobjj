@@ -16,3 +16,10 @@ Next.js 15 + GSAP (scroll cinematográfico) + SQLite (`node:sqlite`, requiere No
 
 ## Panel /admin (contraseña por defecto: esdojo)
 Calendario mensual, asistencia, mensualidades, alumnos y clases semanales.
+
+## Publicar en GitHub Pages (solo la web, sin panel)
+GitHub Pages solo sirve archivos estáticos: la web pública funciona, pero el panel `/admin` y la API necesitan un servidor Node.
+1. En el repo: Settings → Pages → Source: **GitHub Actions**.
+2. Haz push a `main`: el workflow `.github/workflows/pages.yml` ejecuta `npm run build:pages` y publica `out/`.
+3. Para probarlo en local: `NEXT_PUBLIC_BASE_PATH=/nombre-del-repo npm run build:pages` (en PowerShell: `$env:NEXT_PUBLIC_BASE_PATH="/kyogobjj"; npm run build:pages`).
+En la versión estática el horario sale de `DEFAULT_CLASSES` en `lib/config.ts`. Para el panel completo, despliega en un hosting con Node y disco (Railway, Fly.io, VPS).

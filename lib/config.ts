@@ -27,3 +27,14 @@ export const GYM = {
   ],
 };
 export const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+// Modo web estática (GitHub Pages): sin backend. Se activa con STATIC_EXPORT=1
+export const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const asset = (p: string) => BASE + p;
+
+// Horario por defecto (se usa como semilla de la BD y como horario de la web estática)
+export const DEFAULT_CLASSES: [string, number, string, string, string, number][] = [
+  ["BJJ Gi · mañana", 1, "09:30", "11:00", "", 25], ["BJJ Gi · mañana", 3, "09:30", "11:00", "", 25], ["BJJ No-Gi · mañana", 5, "09:30", "11:00", "", 25],
+  ["BJJ Gi · tarde", 1, "19:30", "21:00", "", 30], ["BJJ Gi · tarde", 3, "19:30", "21:00", "", 30], ["BJJ No-Gi · tarde", 5, "18:30", "20:00", "", 30],
+];

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { GYM } from "../lib/config";
+import { GYM, asset } from "../lib/config";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
  * La cámara hace zoom hacia la puerta de la entrada y se funde con el interior del dojo,
  * mientras van apareciendo los textos de cada escena.
  */
-export default function Tour({ interior = "/img/interior-placeholder.jpg" }: { interior?: string }) {
+export default function Tour({ interior = asset("/img/interior-placeholder.jpg") }: { interior?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
 
@@ -58,7 +58,7 @@ export default function Tour({ interior = "/img/interior-placeholder.jpg" }: { i
     <div className="tour" ref={root} id="inicio">
       <div className="stage">
         <img className="layer b" src={interior} alt="Interior del tatami de Kyogo BJJ" />
-        <img className="layer a" src="/img/entrada.jpg" alt="Entrada del gimnasio Es Dojo, Palma" />
+        <img className="layer a" src={asset("/img/entrada.jpg")} alt="Entrada del gimnasio Es Dojo, Palma" />
         <div className="dark" />
         <div className="shade" />
       </div>

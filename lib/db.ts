@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import fs from "node:fs";
+import { DEFAULT_CLASSES } from "./config";
 
 const file = path.join(process.cwd(), "data", "esdojo.db");
 fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -34,10 +35,7 @@ function open(): DatabaseSync {
 
 function seed(db: DatabaseSync) {
   const c = db.prepare("INSERT INTO classes(name,weekday,start,end,teacher,capacity) VALUES(?,?,?,?,?,?)");
-  [
-    ["BJJ Gi · mañana", 1, "09:30", "11:00", "", 25], ["BJJ Gi · mañana", 3, "09:30", "11:00", "", 25], ["BJJ No-Gi · mañana", 5, "09:30", "11:00", "", 25],
-    ["BJJ Gi · tarde", 1, "19:30", "21:00", "", 30], ["BJJ Gi · tarde", 3, "19:30", "21:00", "", 30], ["BJJ No-Gi · tarde", 5, "18:30", "20:00", "", 30],
-  ].forEach((r) => c.run(...(r as any)));
+  DEFAULT_CLASSES.forEach((r) => c.run(...(r as any)));
   const s = db.prepare("INSERT INTO students(name,phone,email,belt,fee) VALUES(?,?,?,?,?)");
   [
     ["Carlos Ruiz", "600111222", "", "Negro", 50], ["Laura Pons", "600333444", "", "Marrón", 50],

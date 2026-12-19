@@ -1,25 +1,25 @@
 import Tour from "../components/Tour";
 import Schedule from "../components/Schedule";
 import Reveal from "../components/Reveal";
-import { all } from "../lib/db";
-import { GYM } from "../lib/config";
+import { GYM, STATIC, asset, DEFAULT_CLASSES } from "../lib/config";
 import fs from "node:fs";
 import path from "node:path";
 import IntroVideo from "../components/IntroVideo";
 
-export const dynamic = "force-dynamic";
-
-export default function Home() {
-  const classes = all("SELECT * FROM classes ORDER BY weekday, start");
+export default async function Home() {
+  if (!STATIC) await (await import("next/server")).connection(); // render dinámico (lee la BD en cada visita)
+  const classes = STATIC
+    ? DEFAULT_CLASSES.map((c, i) => ({ id: i + 1, name: c[0], weekday: c[1], start: c[2], end: c[3], teacher: c[4], capacity: c[5] }))
+    : (await import("../lib/db")).all("SELECT * FROM classes ORDER BY weekday, start");
   const has = (f: string) => fs.existsSync(path.join(process.cwd(), "public", f));
-  const interior = has("img/interior.jpg") ? "/img/interior.jpg" : "/img/interior-placeholder.jpg";
+  const interior = asset(has("img/interior.jpg") ? "/img/interior.jpg" : "/img/interior-placeholder.jpg");
   const hasVideo = has("video/intro.mp4");
   const wa = `https://wa.me/${GYM.whatsapp}?text=${encodeURIComponent("Hola, quiero información sobre Kyogo BJJ Mallorca")}`;
   return (
     <>
       <nav className="nav">
-        <a className="brand" href="#inicio"><img src="/img/kyogo-mark.svg" alt="" />KYOGŌ</a>
-        <ul><li><a href="#horarios">Horarios</a></li><li><a href="#precios">Precios</a></li><li><a href="#ubicacion">Ubicación</a></li><li><a href={GYM.instagram} target="_blank">Instagram</a></li><li><a href="/admin">Acceso</a></li></ul>
+        <a className="brand" href="#inicio"><img src={asset("/img/kyogo-mark.svg")} alt="" />KYOGŌ</a>
+        <ul><li><a href="#horarios">Horarios</a></li><li><a href="#precios">Precios</a></li><li><a href="#ubicacion">Ubicación</a></li><li><a href={GYM.instagram} target="_blank">Instagram</a></li>{!STATIC && <li><a href="/admin">Acceso</a></li>}</ul>
       </nav>
 
       <Tour interior={interior} />
