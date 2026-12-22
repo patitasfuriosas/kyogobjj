@@ -32,3 +32,12 @@
 .benefit{background:var(--ink2);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:1.1rem 1.2rem}
 .benefit b{display:block;text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin-bottom:.35rem}
 .benefit span{color:#d4d4d8;font-size:.9rem}
+.pcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;counter-reset:s}
+.step{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:3.2rem 1.2rem 1.2rem}
+.step .stepnum{position:absolute;left:1.2rem;top:1rem;width:2rem;height:2rem;border-radius:50%;background:var(--red);color:#fff;font:800 .95rem/2rem "Arial Black",sans-serif;text-align:center}
+.step .when{position:absolute;right:1.2rem;top:1.15rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.step b{display:block;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.4rem}
+.step p{color:#d4d4d8;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.chips span{border:1px solid #e11d2e66;background:#e11d2e18;border-radius:999px;padding:.2rem .65rem;font-size:.75rem;color:#f4d6d9}

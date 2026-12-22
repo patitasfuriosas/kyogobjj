@@ -1,6 +1,9 @@
 import "./about.css";
+import fs from "node:fs";
+import path from "node:path";
+import { asset } from "../lib/config";
+import { Guard, Mount, Side } from "./Figures";
 
-const FLOOR = "#2a2a31";
 const RED = "#e11d2e";
 const WH = "#f2f2f0";
 
@@ -43,52 +46,6 @@ function NoGiDrawing() {
   );
 }
 
-const S = { strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-
-function Guard() {
-  return (
-    <svg viewBox="0 0 300 190" role="img" aria-label="Guardia cerrada: quien está debajo rodea con las piernas a su compañero">
-      <line x1="10" y1="172" x2="290" y2="172" stroke={FLOOR} strokeWidth="3" />
-      {/* abajo (blanco) */}
-      <circle cx="42" cy="156" r="11" fill={WH} />
-      <path d="M56 160H128" stroke={WH} strokeWidth="14" {...S} />
-      <path d="M128 160L168 112L196 146" stroke={WH} strokeWidth="11" {...S} />
-      <path d="M62 150L150 84" stroke={WH} strokeWidth="6" {...S} />
-      {/* arriba (rojo) */}
-      <circle cx="160" cy="52" r="12" fill={RED} />
-      <path d="M170 68L186 128" stroke={RED} strokeWidth="15" {...S} />
-      <path d="M186 128L168 164L228 166" stroke={RED} strokeWidth="11" {...S} />
-    </svg>
-  );
-}
-function Mount() {
-  return (
-    <svg viewBox="0 0 300 190" role="img" aria-label="Montada: quien está arriba se sienta sobre el pecho de su compañero">
-      <line x1="10" y1="172" x2="290" y2="172" stroke={FLOOR} strokeWidth="3" />
-      <circle cx="40" cy="158" r="11" fill={WH} />
-      <path d="M54 162H196" stroke={WH} strokeWidth="14" {...S} />
-      <path d="M196 162H262" stroke={WH} strokeWidth="11" {...S} />
-      <circle cx="82" cy="70" r="12" fill={RED} />
-      <path d="M92 84L124 136" stroke={RED} strokeWidth="15" {...S} />
-      <path d="M124 136L168 150L150 166" stroke={RED} strokeWidth="11" {...S} />
-      <path d="M96 96L66 140" stroke={RED} strokeWidth="6" {...S} />
-    </svg>
-  );
-}
-function Side() {
-  return (
-    <svg viewBox="0 0 300 190" role="img" aria-label="Control lateral, visto desde arriba: quien está arriba presiona de lado el pecho de su compañero">
-      <circle cx="46" cy="104" r="11" fill={WH} />
-      <path d="M60 104H190" stroke={WH} strokeWidth="14" {...S} />
-      <path d="M190 104L262 86M190 104L262 126" stroke={WH} strokeWidth="10" {...S} />
-      <circle cx="96" cy="40" r="12" fill={RED} />
-      <path d="M104 50L150 112" stroke={RED} strokeWidth="15" {...S} />
-      <path d="M150 112L178 166M150 112L128 168" stroke={RED} strokeWidth="10" {...S} />
-      <path d="M100 52L70 100" stroke={RED} strokeWidth="6" {...S} />
-    </svg>
-  );
-}
-
 const BENEFITS: [string, string][] = [
   ["Para todas las edades", "Se puede empezar de niño, de adulto o de veterano. Cada persona elige su intensidad y avanza a su ritmo: no hace falta estar en forma para empezar."],
   ["Un cuerpo en forma", "Trabajas a la vez resistencia, fuerza funcional, flexibilidad, equilibrio y coordinación, casi sin darte cuenta de que estás entrenando."],
@@ -98,9 +55,28 @@ const BENEFITS: [string, string][] = [
   ["Comunidad", "No se puede entrenar solo: se aprende en pareja, con respeto y buen ambiente. Es fácil hacer amistades que duran."],
 ];
 
+const CLASS_STEPS: { when: string; title: string; text: string; chips: string[] }[] = [
+  { when: "Primeros minutos", title: "Calentamiento", text: "Preparamos el cuerpo para entrenar con movimientos propios del BJJ, a un ritmo suave que sube poco a poco.",
+    chips: ["Gambas (escapes de cadera)", "Puentes", "Movilidad de hombros y cadera", "Caídas"] },
+  { when: "Después", title: "Ejercicios dinámicos en pareja", text: "Ejercicios repetidos con un compañero para coger fluidez y reflejos en las situaciones más habituales del suelo.",
+    chips: ["Pasajes de guardia", "Recuperación de guardia"] },
+  { when: "Parte principal", title: "Técnica del día", text: "El profesor enseña y desglosa la técnica de la jornada, que luego repites con tu compañero hasta que sale con naturalidad.",
+    chips: ["Inversiones", "Técnicas de solapa", "Guardias específicas (como el laso)", "Finalizaciones"] },
+  { when: "Última media hora", title: "Rodar", text: "Sparring suave con los compañeros para poner en práctica lo aprendido. Cada uno elige su intensidad, y se aprende más de cada ronda.",
+    chips: ["Combate controlado", "Rondas con distintos compañeros"] },
+];
+
 const BELTS: [string, string, string][] = [
   ["Blanco", "#f4f4f2", ""], ["Azul", "#1f5fd1", ""], ["Morado", "#6d2fa8", ""], ["Marrón", "#6b3e1e", ""], ["Negro", "#17171b", "b-black"],
 ];
+
+// Si existe public/img/bjj/<nombre>.jpg se usa la foto real; si no, el dibujo.
+function Pos({ name, alt, Fallback }: { name: string; alt: string; Fallback: () => React.ReactElement }) {
+  const f = `img/bjj/${name}.jpg`;
+  return fs.existsSync(path.join(process.cwd(), "public", f))
+    ? <img src={asset("/" + f)} alt={alt} loading="lazy" />
+    : <Fallback />;
+}
 
 export default function AboutBjj() {
   return (
@@ -139,11 +115,29 @@ export default function AboutBjj() {
         <div className="reveal">
           <h3>Tres ideas que verás desde el primer día</h3>
           <div className="pos">
-            <div className="pcard"><Guard /><div><b>Guardia</b><span>Estás de espaldas pero no indefenso: con las piernas controlas la distancia y puedes atacar desde abajo.</span></div></div>
-            <div className="pcard"><Mount /><div><b>Montada</b><span>Posición dominante: sentado sobre el pecho, con mucho control y opciones de finalización.</span></div></div>
-            <div className="pcard"><Side /><div><b>Control lateral</b><span>Presión de lado, con el cuerpo a través del pecho de tu compañero. Base de muchas transiciones.</span></div></div>
+            <div className="pcard"><Pos name="guardia" alt="Guardia cerrada" Fallback={Guard} /><div><b>Guardia</b><span>Estás de espaldas pero no indefenso: con las piernas controlas la distancia y puedes atacar desde abajo.</span></div></div>
+            <div className="pcard"><Pos name="montada" alt="Montada" Fallback={Mount} /><div><b>Montada</b><span>Posición dominante: sentado sobre el pecho, con mucho control y opciones de finalización.</span></div></div>
+            <div className="pcard"><Pos name="control-lateral" alt="Control lateral" Fallback={Side} /><div><b>Control lateral</b><span>Presión de lado, con el cuerpo a través del pecho de tu compañero. Base de muchas transiciones.</span></div></div>
           </div>
           <p style={{ color: "var(--mut)", fontSize: ".78rem", marginTop: ".6rem" }}>Dibujos esquemáticos: en rojo quien controla, en blanco quien está debajo.</p>
+        </div>
+
+        <div className="reveal">
+          <h3>Cómo es una clase</h3>
+          <div className="steps">
+            {CLASS_STEPS.map((st, i) => (
+              <div className="step" key={st.title}>
+                <div className="stepnum">{i + 1}</div>
+                <span className="when">{st.when}</span>
+                <b>{st.title}</b>
+                <p>{st.text}</p>
+                <div className="chips">{st.chips.map((c) => <span key={c}>{c}</span>)}</div>
+              </div>
+            ))}
+          </div>
+          <p style={{ color: "var(--mut)", fontSize: ".85rem", marginTop: ".8rem" }}>
+            Si no conoces los nombres, no pasa nada: el profesor explica y demuestra cada ejercicio.
+          </p>
         </div>
 
         <div className="reveal">
