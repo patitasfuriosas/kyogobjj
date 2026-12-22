@@ -10,8 +10,8 @@ Next.js 15 + GSAP (scroll cinematográfico) + SQLite (`node:sqlite`, requiere No
 ## Qué editar
 - `lib/config.ts`: WhatsApp (formato 34600000000), dirección, precios (son de ejemplo), textos.
 - Foto del interior (escena de scroll): guarda tu foto como `public/img/interior.jpg` (>=1920px). Si no existe se usa un fondo difuminado.
-- Vídeo de intro: pon fotos del club en `public/img/club/` y ejecuta `python3 scripts/make_intro.py`
-  (necesita ffmpeg y `pip install pillow`). Genera `public/video/intro.mp4` y `poster.jpg`, que aparecen en la sección "Conoce el club".
+- Vídeo de intro (1080p): ejecuta `python3 scripts/make_intro.py`
+  (necesita `ffmpeg`, `pillow` y `numpy`). Descarga tiles satélite de Google Maps desde Mallorca hasta Plaça de Segòvia, 4 (`39.5852146, 2.6710079`) y genera `public/video/intro.mp4` y `public/video/poster.jpg` (sección "Conoce el club").
 - Si ya tenías datos del ejemplo anterior (judo), borra `data/esdojo.db` para que se cree de nuevo con las clases de BJJ.
 
 ## Panel /admin (contraseña por defecto: esdojo)

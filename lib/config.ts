@@ -8,8 +8,10 @@ export const GYM = {
   instagram: "https://www.instagram.com/kyogobjjmallorca/",
   // WhatsApp en formato internacional SIN "+" ni espacios. <- PON AQUÍ EL NÚMERO REAL
   whatsapp: "34600000000",
-  address: "Gimnasio Es Dojo, Plaza Segovia, Palma de Mallorca", // <- añade el número de portal si quieres
-  mapQuery: "Gimnasio Es Dojo Plaza Segovia Palma de Mallorca",
+  address: "Gimnasio Es Dojo, Plaça de Segòvia, 4, 07005 Palma de Mallorca",
+  coords: { lat: 39.5852146, lng: 2.6710079 },
+  mapQuery: "39.5852146,2.6710079",
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=39.5852146,2.6710079",
   email: "info@kyogo.example",
   schedule: "Lunes y miércoles Gi · Viernes No-Gi · mañana y tarde",
   about:
