@@ -56,14 +56,23 @@ export default async function Home() {
         <h2 className="reveal">Ubicación</h2>
         <div className="loc reveal">
           <dl>
-            <div><dt>Dirección</dt><dd>{GYM.address}</dd></div>
+            <div>
+              <dt>Dirección</dt>
+              <dd>
+                {GYM.address}
+                <br />
+                <a href={GYM.googleMapsUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--red2)", fontSize: ".85rem", fontFamily: "ui-monospace, monospace" }}>
+                  {GYM.coords.lat.toFixed(6)}° N, {GYM.coords.lng.toFixed(6)}° E ↗
+                </a>
+              </dd>
+            </div>
             <div><dt>Afiliación</dt><dd>{GYM.affiliation}</dd></div>
             <div><dt>Horario</dt><dd>{GYM.schedule}</dd></div>
             <div><dt>Contacto</dt><dd>{GYM.email}<br />WhatsApp: +{GYM.whatsapp}</dd></div>
             <a className="btn wa" href={wa} target="_blank">Escríbenos por WhatsApp</a>
             <a className="btn ghost" href={GYM.instagram} target="_blank">@kyogobjjmallorca en Instagram</a>
           </dl>
-          <iframe loading="lazy" title="Mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(GYM.mapQuery)}&output=embed`} />
+          <iframe loading="lazy" title="Mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(GYM.mapQuery)}&z=18&output=embed`} />
         </div>
       </section>
 

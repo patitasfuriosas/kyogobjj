@@ -103,5 +103,6 @@ input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
 @media(max-width:700px){.cal .d{min-height:60px}.cal .ev{font-size:0;height:6px;padding:0}}
 .vid{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vid video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-.vid button{position:absolute;right:1rem;bottom:1rem;background:#000a;backdrop-filter:blur(6px)}
+.vid-actions{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.5rem;align-items:center}
+.vid-actions .btn.ghost{background:#0b0b0dbb;backdrop-filter:blur(8px);border-color:#ffffff2e}
 footer a{text-decoration:underline}
